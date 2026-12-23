@@ -22,8 +22,11 @@ def main() -> None:
     import os
 
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    # Atomic write: a reader never sees a half-written entry.
+    tmp = "/output/.entry.txt.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
+    os.replace(tmp, "/output/entry.txt")
 
 
 if __name__ == "__main__":
